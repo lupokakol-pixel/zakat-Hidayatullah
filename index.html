@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formulir Penyaluran Ramadhan 1447H – Yayasan Mardhatillah</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lateef&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #F0D080;
+    --gold-dark: #8B6914;
+    --green: #1A4A2E;
+    --green-mid: #2A6B42;
+    --green-light: #3D8B5A;
+    --cream: #FDF8EE;
+    --cream-dark: #F5EDDB;
+    --white: #FFFFFF;
+    --text-dark: #1C1C1C;
+    --text-mid: #4A4A4A;
+    --text-muted: #888;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text-dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    background: linear-gradient(160deg, var(--green) 0%, var(--green-mid) 60%, #1f5c38 100%);
+    position: relative;
+    padding: 50px 24px 60px;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 50%, rgba(201,168,76,0.12) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(201,168,76,0.08) 0%, transparent 40%);
+  }
+
+  /* Islamic geometric pattern overlay */
+  header::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath d='M30 0 L60 30 L30 60 L0 30Z' fill='none' stroke='rgba(201,168,76,0.06)' stroke-width='1'/%3E%3Cpath d='M30 10 L50 30 L30 50 L10 30Z' fill='none' stroke='rgba(201,168,76,0.04)' stroke-width='1'/%3E%3C/svg%3E");
+    background-size: 60px 60px;
+  }
+
+  .header-content { position: relative; z-index: 1; }
+
+  .bismillah-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .logo-circle {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: 2px solid rgba(201,168,76,0.5);
+    overflow: hidden;
+    flex-shrink: 0;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+    background: white;
+  }
+
+  .logo-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .bismillah {
+    font-family: 'Lateef', serif;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    color: var(--gold-light);
+    letter-spacing: 0.05em;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+
+  .org-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+    color: rgba(255,255,255,0.85);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .tagline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 5vw, 2.6rem);
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1.25;
+    margin: 16px 0 8px;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.3);
+  }
+
+  .tahun-tag {
+    display: inline-block;
+    background: rgba(201,168,76,0.2);
+    border: 1px solid rgba(201,168,76,0.5);
+    color: var(--gold-light);
+    padding: 6px 18px;
+    border-radius: 40px;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    margin-top: 10px;
+  }
+
+  .divider-gold {
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 18px auto;
+  }
+
+  /* ─── MOON CRESCENT DECO ─── */
+  .moon-deco {
+    position: absolute;
+    top: 16px;
+    right: 24px;
+    font-size: 2.5rem;
+    opacity: 0.3;
+    animation: float 4s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  /* ─── MAIN CONTAINER ─── */
+  .main { max-width: 700px; margin: 0 auto; padding: 32px 16px 60px; }
+
+  /* ─── INFO CARD ─── */
+  .info-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 24px;
+    border-left: 4px solid var(--gold);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .info-card::before {
+    content: '☪';
+    position: absolute;
+    right: 20px;
+    top: 16px;
+    font-size: 3rem;
+    color: var(--green-light);
+    opacity: 0.07;
+  }
+
+  .info-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--green);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .info-card h3::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+  }
+
+  .info-card p {
+    color: var(--text-mid);
+    line-height: 1.7;
+    font-size: 0.92rem;
+  }
+
+  /* ─── FORM CARD ─── */
+  .form-card {
+    background: var(--white);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.1);
+    margin-bottom: 24px;
+  }
+
+  .form-header {
+    background: linear-gradient(135deg, var(--green) 0%, var(--green-mid) 100%);
+    padding: 24px 28px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .form-header-icon {
+    width: 44px;
+    height: 44px;
+    background: rgba(201,168,76,0.2);
+    border: 1px solid rgba(201,168,76,0.4);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+  }
+
+  .form-header h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--white);
+    font-size: 1.25rem;
+  }
+
+  .form-header p {
+    color: rgba(255,255,255,0.65);
+    font-size: 0.8rem;
+    margin-top: 2px;
+  }
+
+  .form-body { padding: 32px 28px; }
+
+  /* ─── SECTION LABEL ─── */
+  .section-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--green-mid);
+    margin: 28px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--cream-dark);
+  }
+
+  .section-label:first-child { margin-top: 0; }
+
+  /* ─── FORM FIELDS ─── */
+  .field { margin-bottom: 18px; }
+
+  .field label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 7px;
+  }
+
+  .field label span { color: #e05252; margin-left: 2px; }
+
+  .field input, .field textarea, .field select {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1.5px solid #E0DDD5;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.92rem;
+    color: var(--text-dark);
+    background: var(--cream);
+    transition: all 0.2s;
+    outline: none;
+    -webkit-appearance: none;
+  }
+
+  .field input:focus, .field textarea:focus, .field select:focus {
+    border-color: var(--green-mid);
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(42,107,66,0.1);
+  }
+
+  .field textarea { resize: vertical; min-height: 80px; }
+
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  @media (max-width: 480px) { .field-row { grid-template-columns: 1fr; } }
+
+  /* ─── DONATION TYPE CARDS ─── */
+  .donation-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .donation-option {
+    position: relative;
+  }
+
+  .donation-option input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .donation-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 18px;
+    border: 1.5px solid #E0DDD5;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: var(--cream);
+  }
+
+  .donation-option input:checked + .donation-label {
+    border-color: var(--green-mid);
+    background: rgba(42,107,66,0.05);
+    box-shadow: 0 0 0 3px rgba(42,107,66,0.1);
+  }
+
+  .donation-check {
+    width: 22px;
+    height: 22px;
+    border: 2px solid #CCC;
+    border-radius: 6px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    background: var(--white);
+  }
+
+  .donation-option input:checked ~ .donation-label .donation-check,
+  .donation-option input:checked + .donation-label .donation-check {
+    border-color: var(--green-mid);
+    background: var(--green-mid);
+  }
+
+  .donation-option input:checked + .donation-label .donation-check::after {
+    content: '✓';
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .donation-info h4 {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 3px;
+  }
+
+  .donation-info p {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+
+  /* ─── ZAKAT FITRAH DETAIL ─── */
+  .detail-box {
+    background: var(--cream);
+    border: 1px dashed #C9A84C;
+    border-radius: 10px;
+    padding: 16px;
+    margin-top: 10px;
+    display: none;
+  }
+
+  .detail-box.show { display: block; }
+
+  /* ─── NOMINAL HINT ─── */
+  .nominal-hint {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+
+  .hint-btn {
+    padding: 5px 12px;
+    background: var(--cream-dark);
+    border: 1px solid #D8D0BF;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    color: var(--text-mid);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .hint-btn:hover {
+    background: var(--green);
+    color: var(--white);
+    border-color: var(--green);
+  }
+
+  /* ─── SUBMIT BUTTON ─── */
+  .submit-btn {
+    width: 100%;
+    padding: 16px 24px;
+    background: linear-gradient(135deg, #1A5C2A 0%, #25A651 50%, #1A5C2A 100%);
+    background-size: 200% auto;
+    color: var(--white);
+    border: none;
+    border-radius: 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 28px;
+    box-shadow: 0 4px 20px rgba(25,180,80,0.3);
+    letter-spacing: 0.02em;
+  }
+
+  .submit-btn:hover {
+    background-position: right center;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(25,180,80,0.4);
+  }
+
+  .submit-btn:active { transform: translateY(0); }
+
+  .wa-icon {
+    width: 22px;
+    height: 22px;
+    background: rgba(255,255,255,0.25);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    text-align: center;
+    padding: 24px 16px 40px;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    line-height: 1.8;
+  }
+
+  footer strong { color: var(--green-mid); }
+
+  /* ─── SUCCESS OVERLAY ─── */
+  .success-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(4px);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .success-overlay.show { display: flex; }
+
+  .success-card {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 32px 28px;
+    text-align: center;
+    max-width: 420px;
+    width: 100%;
+    animation: popIn 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .success-icon {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, #25A651, #1A7A3C);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    margin: 0 auto 20px;
+    box-shadow: 0 4px 20px rgba(37,166,81,0.35);
+  }
+
+  .success-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--green);
+    margin-bottom: 10px;
+  }
+
+  .success-card p {
+    color: var(--text-mid);
+    font-size: 0.88rem;
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+
+  .close-btn {
+    padding: 12px 28px;
+    background: var(--green);
+    color: var(--white);
+    border: none;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .close-btn:hover { background: var(--green-mid); }
+
+  /* ─── REQUIRED NOTICE ─── */
+  .required-note {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+
+  .required-note span { color: #e05252; }
+
+  /* ─── REKENING CARD ─── */
+  .rekening-card {
+    background: linear-gradient(135deg, #1A4A2E 0%, #2A6B42 100%);
+    border-radius: 16px;
+    padding: 22px 24px;
+    margin: 8px 0 18px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(26,74,46,0.25);
+  }
+
+  .rekening-card::before {
+    content: '';
+    position: absolute;
+    top: -20px; right: -20px;
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.1);
+  }
+
+  .rekening-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 6px;
+  }
+
+  .rekening-provider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .dana-badge {
+    background: #118EEA;
+    color: white;
+    font-weight: 800;
+    font-size: 0.95rem;
+    padding: 4px 12px;
+    border-radius: 20px;
+    letter-spacing: 0.05em;
+  }
+
+  .rekening-number {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    letter-spacing: 0.12em;
+    font-family: 'DM Sans', monospace;
+    margin-bottom: 4px;
+  }
+
+  .rekening-name {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.75);
+  }
+
+  .copy-btn {
+    position: absolute;
+    top: 20px; right: 20px;
+    background: rgba(201,168,76,0.2);
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold-light);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .copy-btn:hover { background: rgba(201,168,76,0.35); }
+  .copy-btn.copied { background: rgba(37,166,81,0.3); border-color: #25A651; color: #7dffaa; }
+
+  /* ─── UPLOAD BUKTI ─── */
+  .upload-area {
+    border: 2px dashed #C9A84C;
+    border-radius: 14px;
+    padding: 28px 20px;
+    text-align: center;
+    background: var(--cream);
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+
+  .upload-area:hover { background: #fdf3d8; border-color: var(--gold-dark); }
+  .upload-area.has-file { border-style: solid; border-color: var(--green-mid); background: rgba(42,107,66,0.04); }
+
+  .upload-icon { font-size: 2.2rem; margin-bottom: 8px; }
+  .upload-text { font-size: 0.88rem; color: var(--text-mid); }
+  .upload-text strong { color: var(--green-mid); }
+  .upload-hint { font-size: 0.75rem; color: var(--text-muted); margin-top: 4px; }
+
+  .upload-input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+  }
+
+  .preview-wrap {
+    margin-top: 14px;
+    display: none;
+    position: relative;
+  }
+
+  .preview-wrap.show { display: block; }
+
+  .preview-wrap img {
+    width: 100%;
+    max-height: 220px;
+    object-fit: contain;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+  }
+
+  .remove-preview {
+    position: absolute;
+    top: 8px; right: 8px;
+    background: rgba(0,0,0,0.55);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 26px; height: 26px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="moon-deco">☪</div>
+  <div class="header-content">
+    <div class="bismillah">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+    </div>
+    <div class="org-name">Yayasan Mardhatillah Hidayatullah Riding</div>
+    <div style="margin:14px auto 0;width:80px;height:80px;border-radius:50%;border:2px solid rgba(201,168,76,0.5);overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,0.3);background:white;">
+      <img src="data:image/png;base64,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" alt="Logo Hidayatullah" style="width:100%;height:100%;object-fit:cover;">
+    </div>
+    <div class="divider-gold"></div>
+    <div class="tagline">Formulir Penyaluran<br>Infaq, Zakat & Sedekah</div>
+    <div class="tahun-tag">☽ Ramadhan 1447 H / 2026 M ☽</div>
+  </div>
+</header>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- Info -->
+  <div class="info-card">
+    <h3>Assalamu'alaikum Warahmatullahi Wabarakatuh</h3>
+    <p>Alhamdulillah, atas karunia Allah SWT kita masih dipertemukan dengan bulan suci Ramadhan yang mulia. Kami mengundang Bapak/Ibu untuk menyalurkan Zakat, Infaq, dan Shodaqah melalui Yayasan kami demi terlaksananya program pendidikan, sosial, dan dakwah.</p>
+  </div>
+
+  <!-- Form -->
+  <div class="form-card">
+    <div class="form-header">
+      <div class="form-header-icon">📋</div>
+      <div>
+        <h2>Formulir Pendaftaran</h2>
+        <p>Isi data dengan lengkap, data akan dikirim via WhatsApp</p>
+      </div>
+    </div>
+
+    <div class="form-body">
+      <p class="required-note">Kolom bertanda <span>*</span> wajib diisi</p>
+
+      <!-- DATA DIRI -->
+      <div class="section-label">📌 Data Diri Donatur</div>
+
+      <div class="field">
+        <label>Nama Lengkap <span>*</span></label>
+        <input type="text" id="nama" placeholder="Masukkan nama lengkap Anda" />
+      </div>
+
+      <div class="field">
+        <label>Alamat <span>*</span></label>
+        <textarea id="alamat" placeholder="Masukkan alamat lengkap Anda"></textarea>
+      </div>
+
+      <div class="field">
+        <label>No. Telepon / WhatsApp <span>*</span></label>
+        <input type="tel" id="telp" placeholder="Contoh: 08123456789" />
+      </div>
+
+      <!-- JENIS PENYALURAN -->
+      <div class="section-label">💰 Jenis Penyaluran</div>
+
+      <div class="donation-grid">
+
+        <!-- Zakat Fitrah -->
+        <div class="donation-option">
+          <input type="checkbox" id="zfitrah" onchange="toggleDetail('fitrah-detail', this.checked)">
+          <label class="donation-label" for="zfitrah">
+            <div class="donation-check" id="check-fitrah"></div>
+            <div class="donation-info">
+              <h4>🌙 Zakat Fitrah</h4>
+              <p>Wajib bagi setiap Muslim yang mampu, disalurkan sebelum Idul Fitri</p>
+            </div>
+          </label>
+          <div class="detail-box" id="fitrah-detail">
+            <div class="field-row">
+              <div class="field">
+                <label>Jumlah Jiwa</label>
+                <input type="number" id="jiwa" placeholder="Contoh: 4" min="1">
+              </div>
+              <div class="field">
+                <label>Nominal (Rp)</label>
+                <input type="text" id="nominal-fitrah" placeholder="Rp. ..." oninput="formatRupiah(this)">
+              </div>
+            </div>
+            <div class="field">
+              <label>Beras (kg) – opsional</label>
+              <input type="text" id="beras" placeholder="Contoh: 10 kg">
+            </div>
+          </div>
+        </div>
+
+        <!-- Zakat Maal -->
+        <div class="donation-option">
+          <input type="checkbox" id="zmaal" onchange="toggleDetail('maal-detail', this.checked)">
+          <label class="donation-label" for="zmaal">
+            <div class="donation-check" id="check-maal"></div>
+            <div class="donation-info">
+              <h4>💎 Zakat Maal (Harta)</h4>
+              <p>Zakat atas harta yang telah mencapai nisab dan haul</p>
+            </div>
+          </label>
+          <div class="detail-box" id="maal-detail">
+            <div class="field">
+              <label>Nominal Zakat Maal (Rp)</label>
+              <input type="text" id="nominal-maal" placeholder="Rp. ..." oninput="formatRupiah(this)">
+              <div class="nominal-hint">
+                <span class="hint-btn" onclick="setNominal('nominal-maal','500000')">500 Ribu</span>
+                <span class="hint-btn" onclick="setNominal('nominal-maal','1000000')">1 Juta</span>
+                <span class="hint-btn" onclick="setNominal('nominal-maal','2500000')">2,5 Juta</span>
+                <span class="hint-btn" onclick="setNominal('nominal-maal','5000000')">5 Juta</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Infaq / Shodaqah -->
+        <div class="donation-option">
+          <input type="checkbox" id="infaq" onchange="toggleDetail('infaq-detail', this.checked)">
+          <label class="donation-label" for="infaq">
+            <div class="donation-check" id="check-infaq"></div>
+            <div class="donation-info">
+              <h4>🤲 Infaq / Shodaqah</h4>
+              <p>Sedekah sukarela untuk program pendidikan, sosial & dakwah</p>
+            </div>
+          </label>
+          <div class="detail-box" id="infaq-detail">
+            <div class="field">
+              <label>Nominal Infaq/Shodaqah (Rp)</label>
+              <input type="text" id="nominal-infaq" placeholder="Rp. ..." oninput="formatRupiah(this)">
+              <div class="nominal-hint">
+                <span class="hint-btn" onclick="setNominal('nominal-infaq','50000')">50 Ribu</span>
+                <span class="hint-btn" onclick="setNominal('nominal-infaq','100000')">100 Ribu</span>
+                <span class="hint-btn" onclick="setNominal('nominal-infaq','250000')">250 Ribu</span>
+                <span class="hint-btn" onclick="setNominal('nominal-infaq','500000')">500 Ribu</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+        <!-- Wakaf -->
+        <div class="donation-option">
+          <input type="checkbox" id="wakaf" onchange="toggleDetail('wakaf-detail', this.checked)">
+          <label class="donation-label" for="wakaf">
+            <div class="donation-check" id="check-wakaf"></div>
+            <div class="donation-info">
+              <h4>🕌 Wakaf</h4>
+              <p>Harta yang diwakafkan untuk kemanfaatan umat secara berkelanjutan</p>
+            </div>
+          </label>
+          <div class="detail-box" id="wakaf-detail">
+            <div class="field">
+              <label>Nominal Wakaf (Rp)</label>
+              <input type="text" id="nominal-wakaf" placeholder="Rp. ..." oninput="formatRupiah(this)">
+              <div class="nominal-hint">
+                <span class="hint-btn" onclick="setNominal('nominal-wakaf','500000')">500 Ribu</span>
+                <span class="hint-btn" onclick="setNominal('nominal-wakaf','1000000')">1 Juta</span>
+                <span class="hint-btn" onclick="setNominal('nominal-wakaf','5000000')">5 Juta</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- TOTAL -->
+      <div class="section-label" style="margin-top:24px;">🧾 Total Penyaluran</div>
+      <div class="field">
+        <label>Jumlah Total (Rp) <span>*</span></label>
+        <input type="text" id="jumlah-total" placeholder="Rp. ..." oninput="formatRupiah(this)" style="font-size:1.05rem; font-weight:600; color:var(--green);">
+        <div class="nominal-hint">
+          <span class="hint-btn" onclick="setNominal('jumlah-total','100000')">100 Ribu</span>
+          <span class="hint-btn" onclick="setNominal('jumlah-total','250000')">250 Ribu</span>
+          <span class="hint-btn" onclick="setNominal('jumlah-total','500000')">500 Ribu</span>
+          <span class="hint-btn" onclick="setNominal('jumlah-total','1000000')">1 Juta</span>
+          <span class="hint-btn" onclick="setNominal('jumlah-total','2500000')">2,5 Juta</span>
+        </div>
+      </div>
+
+      <!-- CATATAN -->
+      <div class="section-label" style="margin-top:24px;">📝 Catatan Tambahan</div>
+      <div class="field">
+        <label>Pesan / Catatan (opsional)</label>
+        <textarea id="catatan" placeholder="Pesan atau catatan tambahan (opsional)"></textarea>
+      </div>
+
+
+      <!-- REKENING -->
+      <div class="section-label" style="margin-top:24px;">🏦 Info Rekening Penerima</div>
+      <div class="rekening-card">
+        <button class="copy-btn" onclick="copyRekening(this)" type="button">📋 Salin</button>
+        <div class="rekening-label">Transfer via</div>
+        <div class="rekening-provider">
+          <span class="dana-badge">DANA</span>
+        </div>
+        <div class="rekening-number" id="noRekening">0813-7439-1210</div>
+        <div class="rekening-name">a.n. Yayasan Mardhatillah Hidayatullah Riding</div>
+      </div>
+
+      <!-- BUKTI TRANSFER -->
+      <div class="section-label" style="margin-top:24px;">📸 Bukti Transfer</div>
+      <div class="field">
+        <label>Upload Foto Bukti Transfer <span>*</span></label>
+        <div class="upload-area" id="uploadArea">
+          <input type="file" class="upload-input" id="buktiFile" accept="image/*" onchange="previewBukti(this)">
+          <div class="upload-icon">🧾</div>
+          <div class="upload-text"><strong>Klik untuk upload</strong> atau seret foto ke sini</div>
+          <div class="upload-hint">Format: JPG, PNG, JPEG • Maks. 5MB</div>
+        </div>
+        <div class="preview-wrap" id="previewWrap">
+          <img id="previewImg" src="" alt="Preview bukti transfer">
+          <button class="remove-preview" onclick="removeBukti()" type="button">✕</button>
+        </div>
+      </div>
+
+      <!-- SUBMIT -->
+      <button class="submit-btn" onclick="kirimWhatsApp()">
+        <div class="wa-icon">💬</div>
+        Kirim via WhatsApp Sekarang
+      </button>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Yayasan Mardhatillah Hidayatullah Riding</strong><br>
+  Jl. Raya Belinyu RT.02 Desa Riding Panjang, Kec. Belinyu, Kab. Bangka<br>
+  📞 0821 8002 1693 – Ust. ZulFikri, S.Ag<br><br>
+  <em>Semoga Allah SWT menerima amal ibadah kita semua. Aamiin.</em>
+</footer>
+
+<!-- SUCCESS OVERLAY -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-card">
+    <div class="success-icon">✅</div>
+    <h3>Alhamdulillah!</h3>
+    <p>Data pendaftaran berhasil! Ikuti <strong>2 langkah</strong> berikut:</p>
+
+    <div style="text-align:left; margin:16px 0; display:flex; flex-direction:column; gap:12px;">
+      <div style="display:flex;gap:12px;align-items:flex-start;">
+        <div style="min-width:28px;height:28px;background:#2A6B42;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.85rem;">1</div>
+        <div>
+          <div style="font-weight:600;font-size:0.88rem;color:#1A4A2E;">Kirim Data via WhatsApp</div>
+          <div style="font-size:0.78rem;color:#777;margin-top:2px;">Klik tombol di bawah, pesan otomatis terisi — klik <em>Kirim</em> di WhatsApp.</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:12px;align-items:flex-start;">
+        <div style="min-width:28px;height:28px;background:#2A6B42;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.85rem;">2</div>
+        <div>
+          <div style="font-weight:600;font-size:0.88rem;color:#1A4A2E;">Kirim Foto Bukti Transfer</div>
+          <div style="font-size:0.78rem;color:#777;margin-top:2px;">Setelah pesan terkirim, kirim juga <strong>foto bukti transfer</strong> di chat yang sama.</div>
+          <div id="buktiPreviewOverlay" style="margin-top:8px;display:none;">
+            <img id="buktiThumb" src="" style="width:100%;max-height:130px;object-fit:contain;border-radius:8px;border:1px solid #ddd;">
+            <div style="font-size:0.72rem;color:#2A6B42;margin-top:4px;font-weight:600;">📎 Foto ini yang perlu dikirim ke WhatsApp</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <button class="close-btn" style="background:#f0f0f0;color:#333;flex:1;" onclick="closeOverlay()">Tutup</button>
+      <button class="close-btn" id="btnBukaWA" style="flex:2;display:flex;align-items:center;justify-content:center;gap:6px;" onclick="bukaWhatsApp()">
+        <span>💬</span> Buka WhatsApp
+      </button>
+    </div>
+    <p style="margin-top:12px; font-size:0.72rem; color:#aaa;">Jazakallahu Khairan atas kebaikan Anda 🤲</p>
+  </div>
+</div>
+
+<script>
+  // Toggle detail boxes
+  function toggleDetail(id, show) {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('show', show);
+  }
+
+  // Format rupiah input
+  function formatRupiah(input) {
+    let val = input.value.replace(/[^\d]/g, '');
+    if (!val) { input.value = ''; return; }
+    input.value = 'Rp ' + parseInt(val).toLocaleString('id-ID');
+  }
+
+  // Set nominal from hint buttons
+  function setNominal(fieldId, amount) {
+    const input = document.getElementById(fieldId);
+    input.value = 'Rp ' + parseInt(amount).toLocaleString('id-ID');
+  }
+
+  // Parse rupiah string to number string
+  function parseRupiah(str) {
+    return str.replace(/[^\d]/g, '');
+  }
+
+  // Validate & Build WhatsApp message
+  function kirimWhatsApp() {
+    const nama   = document.getElementById('nama').value.trim();
+    const alamat = document.getElementById('alamat').value.trim();
+    const telp   = document.getElementById('telp').value.trim();
+
+    const cekFitrah = document.getElementById('zfitrah').checked;
+    const cekMaal   = document.getElementById('zmaal').checked;
+    const cekInfaq  = document.getElementById('infaq').checked;
+
+    const cekWakaf  = document.getElementById('wakaf').checked;
+
+    // Validation
+    if (!nama) { alert('⚠️ Mohon isi Nama Lengkap terlebih dahulu.'); return; }
+    if (!alamat) { alert('⚠️ Mohon isi Alamat terlebih dahulu.'); return; }
+    if (!telp) { alert('⚠️ Mohon isi No. Telepon terlebih dahulu.'); return; }
+    if (!cekFitrah && !cekMaal && !cekInfaq && !cekWakaf) {
+      alert('⚠️ Mohon pilih minimal satu jenis penyaluran.'); return;
+    }
+
+    // Build message
+    let msg = '';
+    msg += '🌙 *FORMULIR PENYALURAN RAMADHAN 1447H*\n';
+    msg += '*Yayasan Mardhatillah Hidayatullah Riding*\n';
+    msg += '─────────────────────\n\n';
+    msg += '👤 *DATA DONATUR*\n';
+    msg += `Nama     : ${nama}\n`;
+    msg += `Alamat   : ${alamat}\n`;
+    msg += `No. HP   : ${telp}\n\n`;
+    msg += '💰 *JENIS PENYALURAN*\n';
+
+    if (cekFitrah) {
+      const jiwa   = document.getElementById('jiwa').value || '-';
+      const nomF   = document.getElementById('nominal-fitrah').value || '-';
+      const beras  = document.getElementById('beras').value || '-';
+      msg += `✅ Zakat Fitrah\n`;
+      msg += `   • Jumlah Jiwa : ${jiwa} jiwa\n`;
+      msg += `   • Nominal     : ${nomF}\n`;
+      msg += `   • Beras       : ${beras}\n`;
+    }
+
+    if (cekMaal) {
+      const nomM = document.getElementById('nominal-maal').value || '-';
+      msg += `✅ Zakat Maal (Harta)\n`;
+      msg += `   • Nominal : ${nomM}\n`;
+    }
+
+    if (cekInfaq) {
+      const nomI = document.getElementById('nominal-infaq').value || '-';
+      msg += `✅ Infaq / Shodaqah\n`;
+      msg += `   • Nominal : ${nomI}\n`;
+    }
+
+    if (cekWakaf) {
+      const nomW = document.getElementById('nominal-wakaf').value || '-';
+      msg += `✅ Wakaf\n`;
+      msg += `   • Nominal : ${nomW}\n`;
+    }
+
+    const total = document.getElementById('jumlah-total').value || '-';
+    msg += `\n💵 *JUMLAH TOTAL : ${total}*\n`;
+
+    const catatan = document.getElementById('catatan').value.trim();
+    if (catatan) {
+      msg += `\n📝 *Catatan:*\n${catatan}\n`;
+    }
+
+    msg += '\n📎 *Bukti Transfer:* (terlampir / sudah ditransfer)\n';
+    msg += '\n─────────────────────\n';
+    msg += '_Jazakallahu Khairan atas kebaikan Bapak/Ibu_ 🤲';
+
+    // Validate bukti
+    const buktiFile = document.getElementById('buktiFile');
+    if (!buktiFile.files || !buktiFile.files[0]) {
+      alert('⚠️ Mohon upload Bukti Transfer terlebih dahulu.'); return;
+    }
+
+    // Store message globally for bukaWhatsApp()
+    window._waMsg = msg;
+
+    // Show bukti preview in overlay
+    const previewSrc = document.getElementById('previewImg').src;
+    if (previewSrc) {
+      document.getElementById('buktiThumb').src = previewSrc;
+      document.getElementById('buktiPreviewOverlay').style.display = 'block';
+    }
+
+    // Show overlay
+    document.getElementById('successOverlay').classList.add('show');
+  }
+
+  function bukaWhatsApp() {
+    const nomor = '6282164331784';
+    const encoded = encodeURIComponent(window._waMsg || '');
+    window.open(`https://wa.me/${nomor}?text=${encoded}`, '_blank');
+  }
+
+  function closeOverlay() {
+    document.getElementById('successOverlay').classList.remove('show');
+  }
+
+  // Sync checkbox visual check state
+  document.querySelectorAll('.donation-option input[type="checkbox"]').forEach(cb => {
+    cb.addEventListener('change', function() {
+      const label = this.nextElementSibling;
+      const checkEl = label.querySelector('.donation-check');
+      if (this.checked) {
+        checkEl.innerHTML = '✓';
+        checkEl.style.background = 'var(--green-mid)';
+        checkEl.style.borderColor = 'var(--green-mid)';
+        checkEl.style.color = 'white';
+        checkEl.style.fontSize = '0.75rem';
+        checkEl.style.fontWeight = '700';
+        checkEl.style.display = 'flex';
+        checkEl.style.alignItems = 'center';
+        checkEl.style.justifyContent = 'center';
+      } else {
+        checkEl.innerHTML = '';
+        checkEl.style.background = 'var(--white)';
+        checkEl.style.borderColor = '#CCC';
+      }
+    });
+  });
+
+  function copyRekening(btn) {
+    navigator.clipboard.writeText('081374391210').then(() => {
+      btn.textContent = '✅ Tersalin!';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = '📋 Salin'; btn.classList.remove('copied'); }, 2000);
+    });
+  }
+
+  function previewBukti(input) {
+    if (input.files && input.files[0]) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        document.getElementById('previewImg').src = e.target.result;
+        document.getElementById('previewWrap').classList.add('show');
+        document.getElementById('uploadArea').classList.add('has-file');
+      };
+      reader.readAsDataURL(input.files[0]);
+    }
+  }
+
+  function removeBukti() {
+    document.getElementById('buktiFile').value = '';
+    document.getElementById('previewImg').src = '';
+    document.getElementById('previewWrap').classList.remove('show');
+    document.getElementById('uploadArea').classList.remove('has-file');
+  }
+</script>
+</body>
+</html>
